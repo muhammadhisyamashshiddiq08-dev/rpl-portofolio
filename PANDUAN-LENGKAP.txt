@@ -1,0 +1,59 @@
+PERSONAL PORTFOLIO PELAJAR SMK RPL
+==================================
+
+ISI PAKET
+---------
+- Seluruh source code Next.js + TypeScript.
+- Halaman portofolio publik dan dashboard /admin.
+- Sembilan proyek awal berlabel DATA DEMO.
+- Pengelolaan profil, skills, proyek, sertifikat, dan pengalaman.
+- Integrasi Supabase Auth, Database, Storage.
+- SQL schema dan Row Level Security (RLS).
+- Upload foto profil, CV PDF, thumbnail proyek, dan sertifikat.
+- Contact API berbasis Resend (memerlukan konfigurasi).
+- Metadata, Open Graph, sitemap, robots.
+- README.md dan SUPABASE-SETUP.md.
+
+PENTING: KREDENSIAL SUPABASE
+----------------------------
+Kode koneksi Supabase dan SQL sudah disertakan. Namun URL project dan API key
+adalah milik akun Supabase kamu, jadi tidak bisa diisi oleh pembuat ZIP.
+Jangan pernah memasukkan service_role/secret key ke browser atau NEXT_PUBLIC_*.
+Gunakan publishable key atau anon key lama.
+
+MULAI LOKAL
+-----------
+1. Ekstrak ZIP.
+2. Buka folder rpl-portfolio di VS Code.
+3. Pastikan Node.js 20.9+ dan npm terpasang.
+4. Jalankan: npm install
+5. Salin .env.example menjadi .env.local.
+6. Isi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.
+7. Ikuti SUPABASE-SETUP.md untuk membuat project, menjalankan SQL, dan
+   mendaftarkan UID admin.
+8. Jalankan: npm run dev
+9. Buka http://localhost:3000 dan http://localhost:3000/admin.
+
+PERINTAH PEMERIKSAAN
+--------------------
+npm run typecheck
+npm run build
+npm start
+
+DEPLOY VERCEL
+-------------
+Push folder project ke GitHub, import repository di Vercel, lalu isi environment
+variables yang sama pada Vercel > Project Settings > Environment Variables.
+Set NEXT_PUBLIC_SITE_URL ke URL production, kemudian deploy/redeploy.
+
+BATASAN PAKET
+-------------
+- Tidak ada kredensial Supabase atau Resend pribadi di ZIP.
+- Supabase baru benar-benar tersambung setelah kamu mengisi URL dan key sendiri,
+  menjalankan supabase/schema.sql, serta mendaftarkan akun admin.
+- Email kontak hanya mengirim setelah RESEND_API_KEY, CONTACT_TO_EMAIL, dan
+  alamat pengirim terverifikasi dikonfigurasi.
+- Build dan typecheck belum dapat diverifikasi di lingkungan pembuat karena
+  akses npm registry mengalami timeout. Jalankan perintah pemeriksaan di atas
+  pada perangkatmu setelah npm install berhasil.
+- Data awal merupakan contoh/demo, bukan klaim proyek atau sertifikat asli.
